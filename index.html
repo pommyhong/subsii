@@ -1388,6 +1388,24 @@ const W=[
  {d:4,t:'rest',k:0,m:0,ti:'พักสนิท + Carb Load D1',de:'8–10g/kg = 480–600g — เตรียม bib/เสื้อผ้า',ca:'race'},
  {d:5,t:'easy',k:3,m:20,ti:'Shakeout 3km + Carb Load D2',de:'4×100m strides — 480–600g คาร์บ',ca:'race'},
  {d:6,t:'race',k:42,m:240,ti:'🏁 ATMBKK Marathon Sub-4',de:'Negative split — ออกตัว 5:55 → 5:50 → 5:46 ถ้า HR ให้ · 10 เซท × 25 นาที · 🍯 เจลทุก 30 นาที · หัวใจ ≤183 · เผื่อคอร์ส 43 กม. → กดการ์ด “แผนวิ่ง + เจล” ล่างสุด',ca:'race'},
+]},// 01/12: แผนพักฟื้นหลังมาราธอน · Daniels 1 วัน easy ต่อระยะแข่ง 3 km ≈ 14 วัน → quality ได้หลัง 13/12
+{w:31,p:'Recovery',f:'🩹 ฟื้นตัวหลังมาราธอน — ไม่มีวิ่งหนัก',k:10,ls:6,d:[
+ {d:0,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
+ {d:1,t:'rest',k:0,m:0,ti:'พักสนิท',de:'เดินเล่นได้ถ้าขาตึง',ca:'rest'},
+ {d:2,t:'rest',k:0,m:25,ti:'เดิน 20–30 นาที + ยืด',de:'ไม่วิ่ง',ca:'rest'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:4,t:'easy',k:4,m:25,ti:'Easy 20–30 นาที',de:'ผ่านครบ 3 ข้อก่อนวิ่ง: ลงบันไดไม่ปวดต้นขา · RHR ตอนตื่น ≤55 · ไม่มีอาการ ITB/เข่า/อุ้งเท้า — ไม่ผ่าน = เลื่อนไปวันถัดไป · HR ช่วงล่างของ E (144–167) ไม่ดูเพซ · Superblast/Dynafish',al:'เดิน 30 นาที',ca:'easy'},
+ {d:5,t:'easy',k:6,m:35,ti:'Easy 30–40 นาที',de:'HR ช่วงล่างของ E · ไม่ดูเพซ',al:'Easy 20 นาที',ca:'easy'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:32,p:'Recovery',f:'ค่อยๆ กลับมา — easy ล้วน (ทรงเดียวกับ W16)',k:26,ls:10,d:[
+ {d:0,t:'cross',k:0,m:40,ti:'Weights เบา (~50%)',de:'กลับมาเวท — ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:1,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E · ไม่ดูเพซ',al:'30 นาที',ca:'easy'},
+ {d:2,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'',al:'ยืด',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:4,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'',ca:'easy'},
+ {d:5,t:'easy',k:10,m:60,ti:'Easy 60 นาที',de:'ยังไม่ใช่ long run · HR ใน E',ca:'easy'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'หลังวันนี้กลับไปซ้อม quality ได้ · ยังไม่มีแผนต่อ → /run-plan',ca:'rest'},
 ]},
 ];
 
@@ -1832,7 +1850,7 @@ function render(){
  // บรรทัดเฟส — เล็ก เงียบ (เดิมเป็นโน้ตกรอบใหญ่ แต่เนื้อหาแค่บอกเฟส ไม่คุ้มพื้นที่)
  const _why={Base:'วิ่งช้าให้เยอะ สร้างฐาน aerobic',Threshold:'ดัน T-pace ให้ทนนานขึ้น','10K-Peak':'คมความเร็ว 10K',Recovery:'ฟื้น + ให้ร่างกาย adapt','M-Build':'สร้าง endurance มาราธอน','M-Peak':'ดัน fitness ขึ้นจุดสูงสุด',Taper:'ลดโหลด ให้ถึงวันแข่งด้วยขาสด'}[w.p]||'';
  let html='<div class="week-hero">'+
-  '<div class="wph"><span class="wph-w">W'+w.w+'</span><span class="wph-sep">/30</span>'+
+  '<div class="wph"><span class="wph-w">W'+w.w+'</span><span class="wph-sep">/'+W.length+'</span>'+
    '<span class="wph-tag" style="color:'+phc+';background:'+phc+'14">'+w.p+'</span>'+
    '<span class="wph-why">'+_why+'</span></div>'+
   '<div class="wph-f">'+w.f+'</div>';
@@ -2167,7 +2185,7 @@ function render(){
   s+='<span class="hr-lg"><span class="hr-lgd" style="background:#2faa72"></span>avg</span>';
   s+='<span class="hr-lg"><span class="hr-lgd" style="background:#b9786a"></span>max</span></div>';
   _hrH+=s;
-  html+=secHead('hr','HR รายสัปดาห์',false,'เทรนด์ทั้ง 30 สัปดาห์')+secWrap('hr',false,_hrH);
+  html+=secHead('hr','HR รายสัปดาห์',false,'เทรนด์ทั้ง '+W.length+' สัปดาห์')+secWrap('hr',false,_hrH);
  }
 
  // 🎯 Note — journey context + Peak-End close
@@ -2193,7 +2211,7 @@ function render(){
 
  let _noteH='';
  _noteH+='<div class="snap-card">';
- _noteH+='<div class="snap-lead">ปอมกำลังเทรน <b>Sub-4</b> (วิ่งมาราธอน 42K ใน &lt; 4 ชม.) ที่ <b>ATM Bangkok</b> · ตอนนี้อยู่ <span class="phase-tag">'+_ph+'</span> ('+_phDesc+') สัปดาห์ <b>'+(_cw+1)+'/30</b></div>';
+ _noteH+='<div class="snap-lead">'+(_cw>=30?'ปอมจบ <b>ATM Bangkok</b> 42K แล้ว 🏁 · ตอนนี้อยู่ ':'ปอมกำลังเทรน <b>Sub-4</b> (วิ่งมาราธอน 42K ใน &lt; 4 ชม.) ที่ <b>ATM Bangkok</b> · ตอนนี้อยู่ ')+'<span class="phase-tag">'+_ph+'</span> ('+_phDesc+') สัปดาห์ <b>'+(_cw+1)+'/'+W.length+'</b></div>';
  if(_streak>0)_noteH+='<div class="snap-row"><span class="snap-l">สัปดาห์ติดต่อกัน</span><span class="snap-v">'+_streak+' weeks 🔥</span></div>';
  if(_long.km>0)_noteH+='<div class="snap-row"><span class="snap-l">Longest run</span><span class="snap-v">'+_long.km+' <span class="snap-sub">km (W'+_long.w+')</span></span></div>';
  if(_cadAvg)_noteH+='<div class="snap-row"><span class="snap-l">Cadence baseline</span><span class="snap-v">'+_cadAvg+' <span class="snap-sub">spm '+(_cadAvg>=170?'✅':'')+'</span></span></div>';
