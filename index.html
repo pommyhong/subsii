@@ -1084,11 +1084,15 @@ SHEETS.mraceday={
    ['นาฬิกาชาร์จเต็ม','+ ตั้ง alarm 2 ตัว'],
    ['เสื้อเปลี่ยน + น้ำ + ผ้าเช็ดตัว','ใส่กระเป๋าฝาก']]}]};
 
-const PHCOLOR={Base:'#2f9e6a',Threshold:'#cf8f00','10K-Peak':'#e63012',Recovery:'#3a86c8','M-Build':'#2f9e6a','M-Peak':'#e63012',Taper:'#3a86c8'};
+const PHCOLOR={Base:'#2f9e6a',Threshold:'#cf8f00','10K-Peak':'#e63012',Recovery:'#3a86c8','M-Build':'#2f9e6a','M-Peak':'#e63012',Taper:'#3a86c8','HM-Build':'#2f9e6a','HM-Peak':'#e63012',Trip:'#8a7bb8'};
 // races (A-race = ATM marathon) · เพซเป้าหมายตามประเภท (ใช้ใน schedule)
 const RACES=[
  {n:'ASICS Meta Time Trials 2026',short:'ASICS 10K',date:new Date(2026,7,16),loc:'สะพานพระราม 8, bangkok',goal:'sub 45 นาที',meta:'16 ส.ค. · 10K · sub-45',full:'อาทิตย์ที่ 16 ส.ค. 2026 · 10K · สะพานพระราม 8',done:true},
- {n:'ATM Bangkok Marathon 42K',short:'ATM 42K',date:new Date(2026,10,29),loc:'ราชดำเนิน, bangkok',goal:'sub 4 ชั่วโมง',meta:'29 พ.ย. · sub-4 🎯',full:'อาทิตย์ที่ 29 พ.ย. 2026 · ราชดำเนิน',a:true},
+ {n:'ATM Bangkok Marathon 42K',short:'ATM 42K',date:new Date(2026,10,29),loc:'ราชดำเนิน, bangkok',goal:'sub 4 ชั่วโมง',meta:'29 พ.ย. · sub-4 🎯',full:'อาทิตย์ที่ 29 พ.ย. 2026 · ราชดำเนิน',a:true,done:true},
+ // ซีซั่น 2027 (21/12/2026) · วันที่ทั้ง 3 ยังเป็นค่าประมาณ — ยืนยันกับผู้จัดแล้วแก้ทั้งที่นี่และ W42/W67/W85
+ {n:'Half Marathon #1',short:'HM #1',date:new Date(2027,1,21),loc:'ยังไม่ได้เลือกสนาม · หน้าหนาว',goal:'ทำลาย PB 1:55:05 · ~1:52',meta:'21 ก.พ. · 21K · PB',full:'อาทิตย์ที่ 21 ก.พ. 2027 (ประมาณ) · 21K · ยังไม่ได้เลือกสนาม'},
+ {n:'ASICS META Time Trials 2027',short:'ASICS 10K 2027',date:new Date(2027,7,15),loc:'สะพานพระราม 8, bangkok (คาด)',goal:'PB ต่ำกว่า 47:44',meta:'15 ส.ค. · 10K · PB',full:'อาทิตย์ที่ 15 ส.ค. 2027 (ประมาณ · ยังไม่ประกาศ) · 10K'},
+ {n:'Bangsaen21 Half Marathon 2027',short:'Bangsaen21',date:new Date(2027,11,19),loc:'บางแสน, ชลบุรี',goal:'sub 1:50',meta:'19 ธ.ค. · 21K · sub-1:50 🎯',full:'อาทิตย์ที่ 19 ธ.ค. 2027 (ประมาณ · ยังไม่ประกาศ) · บางแสน',a:true},
 ];
 const TPACE={easy:'E 5:46–6:26',quality:'T–I 4:45–5:09',long:'E 6:00–6:26',cross:'—',rest:'—',race:'race pace'};
 // ท่าเวทประจำของปอม — runner-focused strength (template ปกติ · deload week ลด volume เอง)
@@ -1407,6 +1411,493 @@ const W=[
  {d:5,t:'easy',k:10,m:60,ti:'Easy 60 นาที',de:'ยังไม่ใช่ long run · HR ใน E',ca:'easy'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'หลังวันนี้กลับไปซ้อม quality ได้ · ยังไม่มีแผนต่อ → /run-plan',ca:'rest'},
 ]},
+// ═══ ซีซั่น 2027 (วางแผน 21/12/2026) · HM #1 ก.พ. → ASICS 10K ส.ค. → Bangsaen21 ธ.ค. (A) · วันแข่งทั้ง 3 ยังเป็นค่าประมาณ ═══
+{w:33,p:'Recovery',f:'ช่วงว่างหลังมาราธอน — ไม่มีแผน (ใส่ไว้ให้ปฏิทินต่อกัน)',k:5,ls:10,d:[
+ {d:0,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'ไม่มีแผน · วิ่งตามใจ',ca:'easy'},
+ {d:1,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:2,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:4,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:5,t:'rest',k:0,m:0,ti:'พัก',de:'',ca:'rest'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:34,p:'Base',f:'🔁 เริ่มซีซั่น 2027 — ว่างมา 7 วัน · easy ล้วน + strides · cadence 174–176',k:26,ls:25,d:[
+ {d:0,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'วันแรกกลับมา · HR ช่วงล่างของ E · ไม่ดูเพซ',al:'เดิน 30 นาที',ca:'easy'},
+ {d:1,t:'cross',k:0,m:40,ti:'Weights เบา (~50%)',de:'กลับมาเวท · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 + 4 Strides',de:'strides 20 วิ · ใช้ metronome 176',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:10,m:62,ti:'Long easy 60 นาที',de:'HR ใน E · ยังไม่ใช่ long จริง',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:35,p:'Base',f:'ปีใหม่ — easy + strides · long ขยับเป็น 75 นาที',k:31,ls:30,d:[
+ {d:0,t:'easy',k:7,m:45,ti:'Easy 40 + 6 Strides',de:'strides 20 วิ · metronome 176',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที',de:'HR ใน E',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'วันสิ้นปี · มีงานเลี้ยง = พักแทนได้',ca:'easy'},
+ {d:5,t:'long',k:12,m:75,ti:'Long easy 75 นาที',de:'E 6:00–6:20 · 2 ม.ค.',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:36,p:'Base',f:'แตะ T ครั้งแรกของปี · long 80 นาที',k:33,ls:40,d:[
+ {d:0,t:'quality',k:8,m:50,ti:'Q1: T 3×5 นาที',de:'WU 15\' → 3×5\' @ T 5:09 (jog 2\') → CD 10\'',al:'2×5 นาที',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:7,m:45,ti:'Easy 45 + 6 Strides',de:'metronome 176',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:13,m:80,ti:'Long easy 80 นาที',de:'E 6:00–6:20',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:37,p:'HM-Build',f:'เริ่ม block ฮาล์ฟ #1 · T + HMP ครั้งแรก (HMP 5:20 = เป้า ~1:52:30)',k:40,ls:55,d:[
+ {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T 5:09 rest 90" → CD 10\'',al:'3×1.5km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:10,m:60,ti:'Q2: HMP 2×3km',de:'WU 15\' → 2×3km @ HMP 5:20 jog 2\' → CD 10\'',al:'2×2km',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:15,m:93,ti:'Long Run 15 km',de:'E 6:00–6:20 · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:38,p:'HM-Build',f:'T ยาวขึ้น + I สั้นๆ · long มี HMP ท้าย 3 km',k:43,ls:62,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T 5:09 rest 2\' → CD 10\'',al:'2×2km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: I 5×800m',de:'WU 15\' → 5×800m @ I 4:45 jog 2\' → CD 10\'',al:'4×800m',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:17,m:105,ti:'Long Run 17 km',de:'14 km E → 3 km @ HMP 5:20 · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:39,p:'Recovery',f:'Deload — ถ่ายล้าก่อน peak ฮาล์ฟ #1',k:32,ls:40,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: T 2×2km',de:'WU 15\' → 2×2km @ T 5:09 rest 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:13,m:82,ti:'Long Run 13 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:40,p:'HM-Peak',f:'⭐ สัปดาห์หนักสุดของ block · long 19 km มี HMP 6 km',k:49,ls:72,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T 5:09 rest 90" → CD 10\'',al:'4×1.5km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:12,m:70,ti:'Q2: HMP 3×3km',de:'WU 15\' → 3×3km @ HMP 5:20 jog 2\' → CD 10\'',al:'2×3km',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:19,m:118,ti:'Long Run 19 km',de:'13 km E → 6 km @ HMP 5:20 · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:41,p:'HM-Peak',f:'คมเพซ · long สุดท้ายก่อนแข่ง 16 km',k:41,ls:62,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T 5:09 rest 3\' → CD 10\'',al:'2×2km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: I 4×1km',de:'WU 15\' → 4×1km @ I 4:45 rest 3\' → CD 10\'',al:'3×1km',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:99,ti:'Long Run 16 km',de:'11 km E → 5 km @ HMP 5:20 · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:42,p:'Taper',f:'🏁 RACE WEEK — ฮาล์ฟ #1 · ทำลาย PB 1:55:05',k:42,ls:50,d:[
+ {d:0,t:'quality',k:8,m:50,ti:'Q1: T 2×1.5km + 4 Strides',de:'WU 15\' → 2×1.5km @ T 5:09 rest 2\' → 4×100m strides → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:30,ti:'Weights upper เบา',de:'ไม่แตะขา',ca:'rest'},
+ {d:2,t:'easy',k:6,m:38,ti:'Easy 30 + 2km HMP',de:'2km @ HMP 5:20 = ซ้อมความรู้สึกเพซ',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:4,m:25,ti:'Easy 25 + 4 Strides',de:'คาร์บสูงขึ้นตั้งแต่วันนี้',ca:'race'},
+ {d:5,t:'easy',k:3,m:20,ti:'Shakeout 3km + 4 Strides',de:'คาร์บสูง · เตรียม bib/เจล/รองเท้า',ca:'race'},
+ {d:6,t:'race',k:21,m:113,ti:'🏁 ฮาล์ฟ #1 · เป้า ~1:52:30',de:'ออกตัว 5:25 กม.1–3 → HMP 5:20 → กม.16+ เหลือแรงค่อยเร่ง · 🍯 เจล -15′ + กม.7 + กม.14 · เพซนี้ตั้งไว้สำหรับวันอากาศเย็น ถ้า temp+dew > 40 → ช้าลงตามตาราง heat · วันที่และสนามยังเป็นค่าประมาณ (ดูการ์ด race)',ca:'race'},
+]},
+{w:43,p:'Recovery',f:'🩹 ฟื้นหลังฮาล์ฟ #1 · ⚙️ recalc VDOT จากผล → อัป pace zone ใน running.md ก่อน W44',k:19,ls:18,d:[
+ {d:0,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
+ {d:1,t:'rest',k:0,m:25,ti:'เดิน 20–30 นาที + ยืด',de:'ไม่วิ่ง',ca:'rest'},
+ {d:2,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'HR ช่วงล่างของ E',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'easy',k:9,m:60,ti:'Easy 60 นาที',de:'ยังไม่ใช่ long run',ca:'easy'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:44,p:'Base',f:'☀️ เข้าหน้าร้อน · สร้าง volume + R สั้นๆ (เร็วแต่ไม่สะสมล้า) · เพซตาม VDOT ล่าสุด (recalc หลัง race ก่อนหน้า)',k:37,ls:45,d:[
+ {d:0,t:'quality',k:8,m:50,ti:'Q1: R 8×200m',de:'WU 15\' → 8×200m @ R jog 200m → CD 10\'',al:'6×200m',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:15,m:93,ti:'Long Run 15 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:45,p:'Base',f:'R เพิ่ม · long 17',k:40,ls:50,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: R 10×200m',de:'WU 15\' → 10×200m @ R jog 200m → CD 10\'',al:'8×200m',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:17,m:105,ti:'Long Run 17 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:46,p:'Base',f:'R 400 · long 18',k:41,ls:55,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: R 6×400m',de:'WU 15\' → 6×400m @ R jog 400m → CD 10\'',al:'5×400m',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:47,p:'Recovery',f:'Deload — ก่อนเข้า Threshold',k:30,ls:35,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:13,m:82,ti:'Long Run 13 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:48,p:'Threshold',f:'เริ่ม T progression ของ block 10K',k:42,ls:60,d:[
+ {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',al:'3×1.5km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: R 8×200m',de:'WU 15\' → 8×200m @ R jog 200m → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:49,p:'Threshold',f:'T ยาวขึ้น · long 20 (บทเรียน 2026: long ห้ามหาย)',k:45,ls:63,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',al:'2×2km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:50,p:'Threshold',f:'💦 สงกรานต์ — ยืดหยุ่น · quality ครั้งเดียวพอ',k:38,ls:48,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: T 20 นาทีต่อเนื่อง',de:'WU 15\' → 20\' @ T → CD 10\'',al:'15\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:99,ti:'Long Run 16 km',de:'E · ติดเที่ยว = ย้ายไปวันไหนก็ได้ในสัปดาห์ · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:51,p:'Threshold',f:'T 5×1.5 + R 400',k:47,ls:65,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',al:'4×1.5km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: R 6×400m',de:'WU 15\' → 6×400m @ R jog 400m → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:52,p:'Threshold',f:'T 2×3km · long 21',k:46,ls:66,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',al:'2×2km',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:21,m:130,ti:'Long Run 21 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:53,p:'Recovery',f:'Deload — ก่อน 10K-Peak',k:31,ls:38,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:14,m:88,ti:'Long Run 14 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:54,p:'10K-Peak',f:'เริ่ม I-pace 1000m',k:45,ls:68,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:10,m:60,ti:'Q2: I 4×1000m',de:'WU 15\' → 4×1000m @ I rest 3\' → CD 10\'',al:'3×1000m',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:55,p:'10K-Peak',f:'I 5×1000 · long 20',k:47,ls:72,d:[
+ {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',al:'4×1000m',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:56,p:'10K-Peak',f:'I 1200 · long 22',k:50,ls:75,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\'',al:'3×1200m',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:57,p:'Recovery',f:'Deload',k:36,ls:45,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: I 3×1000m',de:'WU 15\' → 3×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:101,ti:'Long Run 16 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:58,p:'10K-Peak',f:'⭐ long 24 km — ตัวที่ปี 2025 มีแต่ปี 2026 ขาด',k:50,ls:76,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: T 20 นาทีต่อเนื่อง',de:'WU 15\' → 20\' @ T → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 6×800m + R 4×200m',de:'WU 15\' → 6×800m @ I jog 2\' → 4×200m @ R → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:59,p:'10K-Peak',f:'สัปดาห์เต็มสุดท้ายก่อนทริป',k:46,ls:65,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:60,p:'Trip',f:'🏔️ ทริป Dolomites (24/06–03/07) — เดินเขา = cross-train · วิ่ง optional',k:12,ls:30,d:[
+ {d:0,t:'easy',k:7,m:45,ti:'Easy 40 + 6 Strides',de:'ก่อนบิน',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'วันจัดกระเป๋า · พักได้',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'✈️ บินไปอิตาลี',de:'ขึ้นเครื่อง · เดินในสนามบินพอ',ca:'rest'},
+ {d:4,t:'cross',k:0,m:120,ti:'🥾 เดินเขา',de:'นับเป็น cross-train · วิ่งไม่ต้อง',ca:'rest'},
+ {d:5,t:'cross',k:0,m:180,ti:'🥾 เดินเขา',de:'วิ่ง easy 30 นาทีได้ถ้าอยาก',ca:'rest'},
+ {d:6,t:'cross',k:0,m:180,ti:'🥾 เดินเขา',de:'',ca:'rest'},
+]},
+{w:61,p:'Trip',f:'🏔️ ทริปต่อ — กลับไทย 3 ก.ค. · ไม่ต้องซ้อม',k:0,ls:30,d:[
+ {d:0,t:'cross',k:0,m:180,ti:'🥾 เดินเขา',de:'วิ่ง easy 30 นาทีได้ถ้าอยาก',ca:'rest'},
+ {d:1,t:'cross',k:0,m:180,ti:'🥾 เดินเขา',de:'',ca:'rest'},
+ {d:2,t:'cross',k:0,m:180,ti:'🥾 เดินเขา',de:'วิ่ง easy 30 นาทีได้ถ้าอยาก',ca:'rest'},
+ {d:3,t:'cross',k:0,m:120,ti:'🥾 เดินเขา',de:'',ca:'rest'},
+ {d:4,t:'cross',k:0,m:120,ti:'🥾 เดินเขา / เดินทาง',de:'',ca:'rest'},
+ {d:5,t:'rest',k:0,m:0,ti:'✈️ บินกลับไทย',de:'',ca:'rest'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:62,p:'10K-Peak',f:'🔁 กลับจากทริป — jet lag + ร้อน · 3 วันแรก easy ก่อน',k:35,ls:45,d:[
+ {d:0,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'jet lag · HR ช่วงล่างของ E',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: T 3×5 นาที',de:'WU 15\' → 3×5\' @ T jog 2\' → CD 10\'',al:'Easy 45',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:99,ti:'Long Run 16 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:63,p:'10K-Peak',f:'กลับเข้า I + T เต็ม',k:47,ls:70,d:[
+ {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',al:'4×1000m',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:64,p:'10K-Peak',f:'⭐ peak — I 1200 · long 22',k:50,ls:74,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:65,p:'10K-Peak',f:'peak — I + R mixed',k:45,ls:70,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:10,m:62,ti:'Q2: I 3×1200m + R 4×200m',de:'WU 15\' → 3×1200m @ I rest 3\' → 4×200m @ R → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:66,p:'10K-Peak',f:'คมเพซ · ลด volume เริ่ม taper',k:36,ls:55,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: T 3×1.5km + R 4×200m',de:'WU 15\' → 3×1.5km @ T rest 90" → 4×200m @ R → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: I 4×800m',de:'WU 15\' → 4×800m @ I rest 2\'30" → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:14,m:87,ti:'Long Run 14 km',de:'E + 4 Strides ท้าย · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:67,p:'Taper',f:'🏁 RACE WEEK — ASICS 10K · PB < 47:44',k:29,ls:40,d:[
+ {d:0,t:'quality',k:7,m:45,ti:'Q1: 3×1km @ เพซแข่ง',de:'WU 15\' → 3×1km @ เพซเป้า 10K rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:30,ti:'Weights upper เบา',de:'ไม่แตะขา',ca:'rest'},
+ {d:2,t:'easy',k:5,m:30,ti:'Easy 30 + 4 Strides',de:'',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:4,m:25,ti:'Easy 25 + 4 Strides',de:'คาร์บสูงขึ้น',ca:'race'},
+ {d:5,t:'easy',k:3,m:20,ti:'Shakeout 3km + 4 Strides',de:'เตรียม bib/รองเท้า',ca:'race'},
+ {d:6,t:'race',k:10,m:50,ti:'🏁 ASICS 10K 2027 · PB < 47:44',de:'ตั้งเพซจริงจาก VDOT หลังฮาล์ฟ #1 + ตาราง heat คืนก่อนแข่ง · 47:44 ในอากาศแบบ ส.ค. 2026 ต้องฟิตระดับ VDOT ~45 → ถ้าร้อนจัด เป้าจริงคือวิ่งให้ดีที่สุดตามสภาพ · cadence 174–176 · วันที่ยังเป็นค่าประมาณ',ca:'race'},
+]},
+{w:68,p:'Recovery',f:'🩹 ฟื้นหลัง 10K · ⚙️ recalc VDOT → pace zone ของ block ฮาล์ฟ #2',k:26,ls:20,d:[
+ {d:0,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
+ {d:1,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'HR ช่วงล่างของ E',ca:'easy'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'easy',k:10,m:65,ti:'Easy 65 นาที',de:'',ca:'easy'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:69,p:'HM-Build',f:'🎯 เริ่ม block A-race ฮาล์ฟ #2 · เพซตาม VDOT ล่าสุด (recalc หลัง race ก่อนหน้า)',k:42,ls:55,d:[
+ {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:70,p:'HM-Build',f:'HMP กลับมา',k:48,ls:62,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:71,p:'HM-Build',f:'T 5×1.5 + I · long มี HMP ท้าย',k:50,ls:68,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:21,m:130,ti:'Long Run 21 km',de:'16 km E → 5 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:72,p:'Recovery',f:'Deload',k:32,ls:42,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:15,m:94,ti:'Long Run 15 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:73,p:'HM-Build',f:'T ยาว 2.5km · HMP 3×3',k:52,ls:72,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 3×2.5km',de:'WU 15\' → 3×2.5km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:12,m:70,ti:'Q2: HMP 3×3km',de:'WU 15\' → 3×3km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:74,p:'HM-Build',f:'long 23 มี HMP 8 km',k:50,ls:75,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:10,m:62,ti:'Q2: I 6×800m',de:'WU 15\' → 6×800m @ I jog 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:23,m:143,ti:'Long Run 23 km',de:'15 km E → 8 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:75,p:'HM-Peak',f:'HMP 2×5km',k:51,ls:74,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 4×2km',de:'WU 15\' → 4×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 2×5km',de:'WU 15\' → 2×5km @ HMP jog 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E + 4 Strides ท้าย · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:76,p:'Recovery',f:'Deload',k:33,ls:45,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:101,ti:'Long Run 16 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:77,p:'HM-Peak',f:'⭐ long 24 มี HMP 10 km',k:54,ls:80,d:[
+ {d:0,t:'quality',k:13,m:75,ti:'Q1: T 3×3km',de:'WU 15\' → 3×3km @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'14 km E → 10 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:78,p:'HM-Peak',f:'T 2×15 นาที · HMP 3×4km',k:53,ls:78,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 2×15 นาที',de:'WU 15\' → 2×15\' @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 3×4km',de:'WU 15\' → 3×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:79,p:'HM-Peak',f:'⭐⭐ dress rehearsal — long 24 มี HMP 12 km · ใส่รองเท้า/เจลวันแข่ง',k:53,ls:82,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 4×2km',de:'WU 15\' → 4×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'12 km E → 12 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:80,p:'Recovery',f:'Deload',k:33,ls:48,d:[
+ {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:16,m:101,ti:'Long Run 16 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:81,p:'HM-Peak',f:'HMP 2×6km · long มี HMP 10 km',k:56,ls:78,d:[
+ {d:0,t:'quality',k:13,m:75,ti:'Q1: T 3×3km',de:'WU 15\' → 3×3km @ T rest 3\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:15,m:85,ti:'Q2: HMP 2×6km',de:'WU 15\' → 2×6km @ HMP jog 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'12 km E → 10 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:82,p:'HM-Peak',f:'T + I · long 20',k:49,ls:72,d:[
+ {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'14 km E → 6 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:83,p:'HM-Peak',f:'peak สุดท้าย · long 18',k:46,ls:65,d:[
+ {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'13 km E → 5 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:84,p:'Taper',f:'Taper สัปดาห์ 1 — ลด volume คงความคม',k:36,ls:48,d:[
+ {d:0,t:'quality',k:9,m:55,ti:'Q1: T 3×1.5km',de:'WU 15\' → 3×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: HMP 3km + 4 Strides',de:'WU 15\' → 3km @ HMP → 4×100m strides → CD 10\'',ca:'quality'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'long',k:14,m:87,ti:'Long Run 14 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
+{w:85,p:'Taper',f:'🏁 RACE WEEK — Bangsaen21 · A-race · sub-1:50',k:42,ls:45,d:[
+ {d:0,t:'quality',k:8,m:50,ti:'Q1: T 2×1.5km + 4 Strides',de:'WU 15\' → 2×1.5km @ T rest 2\' → 4×100m strides → CD 10\'',ca:'quality'},
+ {d:1,t:'cross',k:0,m:30,ti:'Weights upper เบา',de:'ไม่แตะขา',ca:'rest'},
+ {d:2,t:'easy',k:6,m:38,ti:'Easy 30 + 2km HMP',de:'ซ้อมความรู้สึกเพซ',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:4,m:25,ti:'Easy 25 + 4 Strides',de:'คาร์บสูงขึ้น',ca:'race'},
+ {d:5,t:'easy',k:3,m:20,ti:'Shakeout 3km + 4 Strides',de:'เดินทางไปบางแสน · เตรียม bib/เจล',ca:'race'},
+ {d:6,t:'race',k:21,m:110,ti:'🏁 Bangsaen21 · เป้า sub-1:50',de:'sub-1:50 = 5:12/km · ตั้งเพซจริงจาก VDOT หลัง ASICS + ตาราง heat คืนก่อนแข่ง · 🍯 เจล -15′ + กม.7 + กม.14 · วันที่ยังเป็นค่าประมาณ',ca:'race'},
+]},
+{w:86,p:'Recovery',f:'🩹 ฟื้นหลัง A-race · ซีซั่นถัดไป → /run-plan',k:18,ls:15,d:[
+ {d:0,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
+ {d:1,t:'rest',k:0,m:25,ti:'เดิน 20–30 นาที + ยืด',de:'',ca:'rest'},
+ {d:2,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'',ca:'easy'},
+ {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
+ {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:5,t:'easy',k:8,m:50,ti:'Easy 50 นาที',de:'',ca:'easy'},
+ {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
+]},
 ];
 
 const DAYS=['จ','อ','พ','พฤ','ศ','ส','อา'];
@@ -1429,7 +1920,7 @@ try{const s=localStorage.getItem('mp-done');if(s)done=JSON.parse(s)}catch(e){}
 // env:'tm'=treadmill/incline → ตัดออกจาก EF · mix:1=หลาย activity วันเดียว → ตัดจาก EF
 // พยากรณ์ dew point + HR cap ของวันนั้น — เขียนโดย sync-dashboard.js จาก weather-cache.json
 // (weather.js ดึงจาก Open-Meteo · ถ้าดึงไม่ได้ค่าจะค้างของเดิม ดู as_of)
-const WX=/*WX:START*/{ "as_of": "2026-12-21 16:31", "source": "open-meteo", "days": { "2026-12-21": { "morning": { "dew": 17.2, "temp": 24.3, "rh": 65, "wind": 9, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18.1, "temp": 27.1, "rh": 58, "wind": 6, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } }, "2026-12-22": { "morning": { "dew": 15.9, "temp": 22.7, "rh": 66, "wind": 3, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18.8, "temp": 29.3, "rh": 53, "wind": 4, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } }, "2026-12-23": { "morning": { "dew": 18.5, "temp": 24.5, "rh": 69, "wind": 2, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18, "temp": 30.8, "rh": 47, "wind": 5, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } } } }/*WX:END*/;
+const WX=/*WX:START*/{ "as_of": "2026-12-21 17:00", "source": "open-meteo", "days": { "2026-12-21": { "morning": { "dew": 17.2, "temp": 24.3, "rh": 65, "wind": 9, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18.1, "temp": 27.1, "rh": 58, "wind": 6, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } }, "2026-12-22": { "morning": { "dew": 15.9, "temp": 22.7, "rh": 66, "wind": 3, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18.8, "temp": 29.3, "rh": 53, "wind": 4, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } }, "2026-12-23": { "morning": { "dew": 18.5, "temp": 24.5, "rh": 69, "wind": 2, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" }, "evening": { "dew": 18, "temp": 30.8, "rh": 47, "wind": 5, "cap": 167, "band": "ปกติ", "note": "E เต็มรูป" } } } }/*WX:END*/;
 // ความฟิต CTL/ATL/TSB + VO2max — sync-dashboard.js เขียนทับทุกรอบ (series = [วันที่, load, CTL, ATL, TSB])
 const FIT=/*FIT:START*/{"rhr":52,"maxhr":208,"start":"2026-05-05","series":[["2026-05-05",54.5,1.3,7.3,0],["2026-05-06",0,1.3,6.3,-6],["2026-05-07",0,1.2,5.5,-5],["2026-05-08",0,1.2,4.7,-4.2],["2026-05-09",207.5,6,31.7,-3.5],["2026-05-10",0,5.9,27.5,-25.7],["2026-05-11",0,5.8,23.8,-21.6],["2026-05-12",80.2,7.5,31.3,-18.1],["2026-05-13",92.5,9.5,39.5,-23.8],["2026-05-14",71.2,11,43.7,-30],["2026-05-15",0,10.7,37.9,-32.7],["2026-05-16",0,10.5,32.8,-27.2],["2026-05-17",227.3,15.6,58.7,-22.4],["2026-05-18",0,15.2,50.9,-43.2],["2026-05-19",66.8,16.4,53,-35.7],["2026-05-20",63.1,17.5,54.4,-36.6],["2026-05-21",0,17.1,47.1,-36.9],["2026-05-22",54.2,18,48.1,-30],["2026-05-23",289.6,24.4,80.2,-30.1],["2026-05-24",0,23.8,69.5,-55.9],["2026-05-25",0,23.2,60.3,-45.8],["2026-05-26",62.7,24.2,60.6,-37.1],["2026-05-27",47.8,24.7,58.9,-36.4],["2026-05-28",0,24.1,51.1,-34.2],["2026-05-29",0,23.6,44.3,-26.9],["2026-05-30",110.1,25.6,53,-20.7],["2026-05-31",0,25,46,-27.4],["2026-06-01",0,24.4,39.8,-21],["2026-06-02",151.1,27.4,54.7,-15.4],["2026-06-03",104.1,29.2,61.2,-27.3],["2026-06-04",55.5,29.8,60.5,-32],["2026-06-05",0,29.1,52.4,-30.7],["2026-06-06",282.6,35.1,83.1,-23.3],["2026-06-07",0,34.2,72,-48],["2026-06-08",0,33.4,62.4,-37.8],["2026-06-09",64,34.2,62.6,-29],["2026-06-10",44.3,34.4,60.2,-28.5],["2026-06-11",112.7,36.2,67.2,-25.8],["2026-06-12",36.7,36.3,63.1,-30.9],["2026-06-13",280.5,42,92.1,-26.9],["2026-06-14",0,41,79.8,-50.1],["2026-06-15",0,40,69.2,-38.8],["2026-06-16",61.7,40.6,68.2,-29.1],["2026-06-17",0,39.6,59.1,-27.6],["2026-06-18",0,38.7,51.2,-19.5],["2026-06-19",0,37.8,44.4,-12.6],["2026-06-20",164.6,40.7,60.4,-6.7],["2026-06-21",42.4,40.8,58,-19.7],["2026-06-22",118.8,42.6,66.1,-17.2],["2026-06-23",74.1,43.4,67.2,-23.5],["2026-06-24",0,42.3,58.2,-23.8],["2026-06-25",0,41.3,50.5,-15.9],["2026-06-26",46.7,41.5,50,-9.1],["2026-06-27",212,45.5,71.5,-8.5],["2026-06-28",17.6,44.8,64.4,-26.1],["2026-06-29",0,43.8,55.8,-19.5],["2026-06-30",111.1,45.4,63.2,-12],["2026-07-01",66.1,45.8,63.5,-17.8],["2026-07-02",0,44.8,55.1,-17.7],["2026-07-03",55.1,45,55.1,-10.3],["2026-07-04",187.6,48.4,72.7,-10.1],["2026-07-05",0,47.2,63,-24.4],["2026-07-06",0,46.1,54.7,-15.8],["2026-07-07",61.2,46.5,55.5,-8.5],["2026-07-08",55.4,46.7,55.5,-9.1],["2026-07-09",0,45.6,48.1,-8.8],["2026-07-10",45.8,45.6,47.8,-2.5],["2026-07-11",164.3,48.4,63.3,-2.2],["2026-07-12",0,47.2,54.9,-14.9],["2026-07-13",100.8,48.5,61,-7.6],["2026-07-14",44,48.4,58.7,-12.5],["2026-07-15",69.2,48.9,60.1,-10.3],["2026-07-16",0,47.7,52.1,-11.2],["2026-07-17",47.8,47.7,51.6,-4.4],["2026-07-18",257.2,52.7,78.9,-3.8],["2026-07-19",0,51.4,68.4,-26.3],["2026-07-20",100.8,52.6,72.7,-17],["2026-07-21",43.1,52.4,68.8,-20.2],["2026-07-22",85,53.1,70.9,-16.4],["2026-07-23",0,51.9,61.5,-17.8],["2026-07-24",55.1,52,60.7,-9.6],["2026-07-25",198.8,55.4,79,-8.7],["2026-07-26",0,54.1,68.5,-23.6],["2026-07-27",134.1,56,77.2,-14.4],["2026-07-28",0,54.7,67,-21.3],["2026-07-29",86.1,55.4,69.5,-12.3],["2026-07-30",0,54.1,60.3,-14.1],["2026-07-31",0,52.8,52.2,-6.1],["2026-08-01",192.2,56.1,70.9,0.6],["2026-08-02",0,54.8,61.4,-14.8],["2026-08-03",0,53.5,53.3,-6.6],["2026-08-04",70.2,53.9,55.5,0.3],["2026-08-05",79.4,54.5,58.7,-1.6],["2026-08-06",0,53.2,50.9,-4.2],["2026-08-07",0,52,44.1,2.3],["2026-08-08",137.4,54,56.5,7.9],["2026-08-09",0,52.7,49,-2.6],["2026-08-10",0,51.5,42.5,3.7],["2026-08-11",40.8,51.2,42.3,9],["2026-08-12",57.5,51.4,44.3,9],["2026-08-13",0,50.2,38.4,7.1],["2026-08-14",0,49,33.3,11.8],["2026-08-15",21.2,48.3,31.7,15.7],["2026-08-16",187.6,51.6,52.4,16.6],["2026-08-17",0,50.4,45.5,-0.8],["2026-08-18",62.7,50.7,47.8,4.9],["2026-08-19",47.5,50.6,47.7,2.9],["2026-08-20",0,49.4,41.4,2.9],["2026-08-21",0,48.2,35.9,8],["2026-08-22",125.6,50.1,47.8,12.4],["2026-08-23",0,48.9,41.4,2.3],["2026-08-24",0,47.7,35.9,7.4],["2026-08-25",73.5,48.3,40.9,11.8],["2026-08-26",131.7,50.3,53,7.4],["2026-08-27",0,49.1,46,-2.7],["2026-08-28",51.6,49.2,46.7,3.2],["2026-08-29",286.5,54.8,78.6,2.5],["2026-08-30",0,53.5,68.2,-23.9],["2026-08-31",0,52.2,59.1,-14.7],["2026-09-01",104,53.4,65.1,-6.9],["2026-09-02",140.5,55.5,75.1,-11.6],["2026-09-03",0,54.2,65.1,-19.6],["2026-09-04",40.9,53.9,61.9,-10.9],["2026-09-05",278.4,59.1,90.7,-8],["2026-09-06",0,57.8,78.6,-31.6],["2026-09-07",0,56.4,68.2,-20.9],["2026-09-08",101.9,57.5,72.6,-11.8],["2026-09-09",0,56.1,63,-15.2],["2026-09-10",109.2,57.4,69.1,-6.9],["2026-09-11",39.3,56.9,65.2,-11.8],["2026-09-12",316.9,63.1,98.7,-8.2],["2026-09-13",0,61.6,85.5,-35.6],["2026-09-14",0,60.1,74.2,-24],["2026-09-15",105,61.2,78.3,-14],["2026-09-16",54,61,75,-17.1],["2026-09-17",0,59.6,65,-14],["2026-09-18",0,58.2,56.4,-5.5],["2026-09-19",201.4,61.5,75.7,1.8],["2026-09-20",0,60.1,65.6,-14.1],["2026-09-21",107,61.2,71.1,-5.5],["2026-09-22",2.6,59.8,62,-9.9],["2026-09-23",107.5,60.9,68,-2.2],["2026-09-24",0,59.5,59,-7.1],["2026-09-25",66.2,59.7,59.9,0.5],["2026-09-26",142.7,61.6,71,-0.3],["2026-09-27",75.3,61.9,71.5,-9.3],["2026-09-28",30.4,61.2,66.1,-9.6],["2026-09-29",150.9,63.3,77.4,-4.9],["2026-09-30",101,64.2,80.5,-14.1],["2026-10-01",0,62.7,69.8,-16.3],["2026-10-02",64.7,62.7,69.1,-7.1],["2026-10-03",338.5,69.2,105,-6.4],["2026-10-04",0,67.6,91,-35.8],["2026-10-05",0,66,78.9,-23.4],["2026-10-06",119.9,67.3,84.3,-12.9],["2026-10-07",0,65.7,73.1,-17.1],["2026-10-08",91,66.3,75.5,-7.4],["2026-10-09",0,64.7,65.4,-9.2],["2026-10-10",426.6,73.2,113.5,-0.7],["2026-10-11",0,71.5,98.4,-40.3],["2026-10-12",0,69.8,85.3,-26.9],["2026-10-13",40.4,69.1,79.3,-15.5],["2026-10-14",112.7,70.2,83.8,-10.2],["2026-10-15",0,68.5,72.6,-13.6],["2026-10-16",62,68.4,71.2,-4.1],["2026-10-17",142,70.1,80.6,-2.8],["2026-10-18",0,68.4,69.9,-10.5],["2026-10-19",0,66.8,60.6,-1.5],["2026-10-20",155.1,68.9,73.2,6.2],["2026-10-21",93.2,69.5,75.8,-4.3],["2026-10-22",0,67.8,65.7,-6.4],["2026-10-23",76,68,67.1,2.1],["2026-10-24",400.1,75.8,111.4,0.9],["2026-10-25",0,74.1,96.6,-35.6],["2026-10-26",0,72.3,83.7,-22.5],["2026-10-27",73.7,72.4,82.4,-11.4],["2026-10-28",44.3,71.7,77.3,-10],["2026-10-29",0,70,67,-5.6],["2026-10-30",0,68.4,58.1,3],["2026-10-31",338.5,74.7,95.4,10.2],["2026-11-01",0,73,82.7,-20.7],["2026-11-02",0,71.2,71.7,-9.8],["2026-11-03",79,71.4,72.7,-0.5],["2026-11-04",80.5,71.6,73.7,-1.3],["2026-11-05",0,70,63.9,-2.1],["2026-11-06",0,68.3,55.4,6],["2026-11-07",335.2,74.6,92.7,12.9],["2026-11-08",0,72.8,80.3,-18.1],["2026-11-09",0,71.1,69.6,-7.5],["2026-11-10",96.2,71.7,73.2,1.5],["2026-11-11",46.2,71.1,69.6,-1.5],["2026-11-12",0,69.4,60.3,1.5],["2026-11-13",0,67.8,52.3,9.1],["2026-11-14",0,66.2,45.3,15.5],["2026-11-15",167.9,68.6,61.6,20.9],["2026-11-16",0,67,53.4,7],["2026-11-17",58,66.8,54,13.6],["2026-11-18",59.7,66.6,54.8,12.7],["2026-11-19",0,65,47.5,11.8],["2026-11-20",40.7,64.5,46.6,17.5],["2026-11-21",103.7,65.4,54.2,17.9],["2026-11-22",0,63.9,47,11.2],["2026-11-23",0,62.4,40.7,16.9],["2026-11-24",0,60.9,35.3,21.6],["2026-11-25",0,59.5,30.6,25.6],["2026-11-26",0,58.1,26.5,28.8],["2026-11-27",0,56.7,23,31.5],["2026-11-28",0,55.4,19.9,33.7],["2026-11-29",652.7,69.4,104.2,35.4],["2026-11-30",0,67.8,90.3,-34.8],["2026-12-01",0,66.2,78.3,-22.5],["2026-12-02",0,64.6,67.9,-12.1],["2026-12-03",0,63.1,58.8,-3.2],["2026-12-04",0,61.6,51,4.3],["2026-12-05",0,60.2,44.2,10.6],["2026-12-06",0,58.8,38.3,16],["2026-12-07",0,57.4,33.2,20.4],["2026-12-08",0,56,28.8,24.1],["2026-12-09",0,54.7,25,27.2],["2026-12-10",0,53.4,21.6,29.7],["2026-12-11",0,52.2,18.8,31.8],["2026-12-12",0,50.9,16.3,33.4],["2026-12-13",0,49.7,14.1,34.7],["2026-12-14",0,48.6,12.2,35.6],["2026-12-15",0,47.4,10.6,36.3],["2026-12-16",0,46.3,9.2,36.8],["2026-12-17",0,45.2,8,37.1],["2026-12-18",0,44.2,6.9,37.3],["2026-12-19",0,43.1,6,37.3],["2026-12-20",0,42.1,5.2,37.1],["2026-12-21",0,41.1,4.5,36.9]]}/*FIT:END*/;
 const SEED=/*SEED:START*/{
@@ -1695,7 +2186,7 @@ function renderHero(){
    '</div>'+
   '</div>'+
   '<div class="hero-prog-row">'+
-   '<div class="hero-prog-l">ความคืบหน้าทั้งแผน · W'+cw+' / 30</div>'+
+   '<div class="hero-prog-l">ความคืบหน้าทั้งแผน · W'+cw+' / '+W.length+'</div>'+
    '<div class="hero-prog-track"><div class="hero-prog-fill" style="width:'+(heroAnimated?pct:0)+'%"></div></div>'+
    '<div class="hero-prog-v">'+pct+'%</div>'+
   '</div>';
@@ -1780,7 +2271,7 @@ function renderProg(){
  const pb=document.getElementById('progbar');
  let dn=0,tot=0;W.forEach((w,wi)=>{dn+=wkDone(wi);tot+=wkTotal(wi)});
  const km=cumKm();
- const aR=RACES.find(r=>r.a);const t0=new Date();t0.setHours(0,0,0,0);
+ const aR=RACES.find(r=>r.a&&!r.done)||RACES.find(r=>r.a);const t0=new Date();t0.setHours(0,0,0,0);
  const adays=Math.max(0,Math.round((aR.date-t0)/864e5));   // (เก็บไว้ใช้ในที่อื่น)
  const ef=efSeries();
  // editorial strip — เส้นขนคั่นแทนการ์ด (การ์ดเดิมหน้าตาซ้ำ hero + ตัวเลข sessions ซ้ำ % ใน hero)
@@ -1848,7 +2339,7 @@ function render(){
  const phc=PHCOLOR[w.p]||'#888';
 
  // บรรทัดเฟส — เล็ก เงียบ (เดิมเป็นโน้ตกรอบใหญ่ แต่เนื้อหาแค่บอกเฟส ไม่คุ้มพื้นที่)
- const _why={Base:'วิ่งช้าให้เยอะ สร้างฐาน aerobic',Threshold:'ดัน T-pace ให้ทนนานขึ้น','10K-Peak':'คมความเร็ว 10K',Recovery:'ฟื้น + ให้ร่างกาย adapt','M-Build':'สร้าง endurance มาราธอน','M-Peak':'ดัน fitness ขึ้นจุดสูงสุด',Taper:'ลดโหลด ให้ถึงวันแข่งด้วยขาสด'}[w.p]||'';
+ const _why={Base:'วิ่งช้าให้เยอะ สร้างฐาน aerobic',Threshold:'ดัน T-pace ให้ทนนานขึ้น','10K-Peak':'คมความเร็ว 10K',Recovery:'ฟื้น + ให้ร่างกาย adapt','M-Build':'สร้าง endurance มาราธอน','M-Peak':'ดัน fitness ขึ้นจุดสูงสุด',Taper:'ลดโหลด ให้ถึงวันแข่งด้วยขาสด','HM-Build':'สร้าง endurance ฮาล์ฟ + T','HM-Peak':'ถือเพซฮาล์ฟ (HMP) ให้นานขึ้น',Trip:'ทริป · เดินเขาแทนวิ่ง'}[w.p]||'';
  let html='<div class="week-hero">'+
   '<div class="wph"><span class="wph-w">W'+w.w+'</span><span class="wph-sep">/'+W.length+'</span>'+
    '<span class="wph-tag" style="color:'+phc+';background:'+phc+'14">'+w.p+'</span>'+
@@ -2110,7 +2601,7 @@ function render(){
   const arw=Math.abs(dC)<0.5?'':dC>0?'<span class="arw" style="color:#2faa72">▲</span>':'<span class="arw" style="color:#9a968a">▼</span>';
   const sg=v=>(v>0?'+':'')+Math.round(v);
   // what-if วันแข่ง — สมมติวิ่ง easy ~35/วัน (ไม่ใช่การพยากรณ์)
-  const aR=RACES.find(r=>r.a);const t0=new Date();t0.setHours(0,0,0,0);
+  const aR=RACES.find(r=>r.a&&!r.done)||RACES.find(r=>r.a);const t0=new Date();t0.setHours(0,0,0,0);
   const rDays=aR?Math.round((aR.date-t0)/864e5):-1;
   let proj=null;
   if(rDays>0&&rDays<=60){
@@ -2207,11 +2698,11 @@ function render(){
  // phase description for lead text — clamp cw (curWeek คืน -1 ก่อนวันเริ่มแผน)
  const _cw=Math.max(0,Math.min(cw,W.length-1));
  const _ph=W[_cw].p;
- const _phDesc={Base:'สร้าง aerobic base',Threshold:'เพิ่ม T-pace tolerance','10K-Peak':'peak 10K speed',Recovery:'ฟื้น + adapt','M-Build':'สร้าง marathon endurance','M-Peak':'peak marathon fitness',Taper:'taper ก่อน race'}[_ph]||_ph;
+ const _phDesc={Base:'สร้าง aerobic base',Threshold:'เพิ่ม T-pace tolerance','10K-Peak':'peak 10K speed',Recovery:'ฟื้น + adapt','M-Build':'สร้าง marathon endurance','M-Peak':'peak marathon fitness','HM-Build':'สร้าง endurance ฮาล์ฟ','HM-Peak':'peak ฮาล์ฟ (HMP)',Trip:'ทริป · เดินเขาแทนวิ่ง',Taper:'taper ก่อน race'}[_ph]||_ph;
 
  let _noteH='';
  _noteH+='<div class="snap-card">';
- _noteH+='<div class="snap-lead">'+(_cw>=30?'ปอมจบ <b>ATM Bangkok</b> 42K แล้ว 🏁 · ตอนนี้อยู่ ':'ปอมกำลังเทรน <b>Sub-4</b> (วิ่งมาราธอน 42K ใน &lt; 4 ชม.) ที่ <b>ATM Bangkok</b> · ตอนนี้อยู่ ')+'<span class="phase-tag">'+_ph+'</span> ('+_phDesc+') สัปดาห์ <b>'+(_cw+1)+'/'+W.length+'</b></div>';
+ _noteH+='<div class="snap-lead">'+(_cw>=32?'ปอมกำลังเทรน <b>PB ฮาล์ฟ</b> + <b>PB 10K</b> ปี 2027 (ฮาล์ฟ ก.พ. → ASICS 10K ส.ค. → Bangsaen21 ธ.ค.) · ตอนนี้อยู่ ':_cw>=30?'ปอมจบ <b>ATM Bangkok</b> 42K แล้ว 🏁 · ตอนนี้อยู่ ':'ปอมกำลังเทรน <b>Sub-4</b> (วิ่งมาราธอน 42K ใน &lt; 4 ชม.) ที่ <b>ATM Bangkok</b> · ตอนนี้อยู่ ')+'<span class="phase-tag">'+_ph+'</span> ('+_phDesc+') สัปดาห์ <b>'+(_cw+1)+'/'+W.length+'</b></div>';
  if(_streak>0)_noteH+='<div class="snap-row"><span class="snap-l">สัปดาห์ติดต่อกัน</span><span class="snap-v">'+_streak+' weeks 🔥</span></div>';
  if(_long.km>0)_noteH+='<div class="snap-row"><span class="snap-l">Longest run</span><span class="snap-v">'+_long.km+' <span class="snap-sub">km (W'+_long.w+')</span></span></div>';
  if(_cadAvg)_noteH+='<div class="snap-row"><span class="snap-l">Cadence baseline</span><span class="snap-v">'+_cadAvg+' <span class="snap-sub">spm '+(_cadAvg>=170?'✅':'')+'</span></span></div>';
@@ -2306,7 +2797,7 @@ function render(){
  }
 
  // 🏁 แผนวิ่ง + เจล มาราธอน — เมนูล่างสุด · โผล่จนกว่า ATMBKK จะจบ · เพิ่ม 3 ก.ย.
- const _mR=RACES.find(r=>r.a&&!r.done);
+ const _mR=RACES.find(r=>r.short==='ATM 42K'&&!r.done);   // การ์ดนี้เป็นของมาราธอนเท่านั้น
  if(_mR){
   const _mdd=Math.round((_mR.date-new Date(new Date().setHours(0,0,0,0)))/864e5);
   if(_mdd>=0){
