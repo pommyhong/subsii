@@ -1564,6 +1564,9 @@ function fmt(d){return d.getDate()+' '+MONTHS[d.getMonth()]}
 function paceFmt(sec){const s=Math.round(sec);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function fmtDur(m){if(!m)return '';const h=Math.floor(m/60),mm=m%60;return h?h+'h'+(mm?' '+mm+'m':''):mm+'m';}  // สากล: 140→"2h 20m" · 60→"1h" · 55→"55m" (อ่านง่ายกว่า 140′ · ไม่ชนกับเพซ 5:33)
 const SEASON_FROM=39;   // index ของ W40 (1 ก.พ. 2027) — สัปดาห์แรกหลัง off season
+function isOffWeek(wi){const w=W[wi];return !!w&&w.p==='Off'}
+function offRowShown(wi,day){const l=getLog(wi,day.d);return !!day.de||day.t!=='rest'||!!(l&&l.km>0)}
+function daysToSeason(){const a=new Date();a.setHours(0,0,0,0);const b=dateOf(SEASON_FROM,0);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)}
 function isOff(){const w=W[curWeek()];return !!w&&w.p==='Off'}
 function curWeek(){const diff=Math.floor((new Date()-PLAN_START)/(7*864e5));return Math.max(-1,Math.min(diff,W.length-1))}
 function curDay(){const diff=Math.floor((new Date()-PLAN_START)/864e5);if(diff<0||diff>=W.length*7)return -1;return diff%7}
@@ -1691,6 +1694,7 @@ function jumpToday(){
  setTimeout(()=>{
   const row=document.querySelector('.wk-row.today');
   if(row){row.classList.add('jump-hi');row.scrollIntoView({behavior:'smooth',block:'center'});}
+  else{const h=document.querySelector('.wkh');if(h)h.scrollIntoView({behavior:'smooth',block:'center'});}
   setTimeout(()=>{const r=document.querySelector('.wk-row.jump-hi');if(r)r.classList.remove('jump-hi')},1600);
  },150);
 }
@@ -1704,9 +1708,8 @@ function slotOf(date){
 function jumpDay(wi,di){
  selWeek(wi);
  setTimeout(()=>{
-  const rows=document.querySelectorAll('.wk-row');
-  const idx=W[wi].d.findIndex(x=>x.d===di);
-  const row=rows[idx];
+  const row=document.querySelector('.wk-row[data-di="'+di+'"]');
+  if(!row){const h=document.querySelector('.wkh');if(h)h.scrollIntoView({behavior:'smooth',block:'center'});}
   if(row){row.classList.add('jump-hi');row.scrollIntoView({behavior:'smooth',block:'center'});}
   setTimeout(()=>{const r=document.querySelector('.wk-row.jump-hi');if(r)r.classList.remove('jump-hi')},1600);
  },160);
@@ -1941,7 +1944,7 @@ function render(){
  let html='<div class="week-hero">'+
   '<div class="wph"><span class="wph-w">W'+w.w+'</span><span class="wph-sep">/'+W.length+'</span>'+
    '<span class="wph-tag" style="color:'+phc+';background:'+phc+'14">'+w.p+'</span>'+
-   '<span class="wph-why">'+_why+'</span></div>'+
+   (isOffWeek(selected)?'':'<span class="wph-why">'+_why+'</span>')+'</div>'+
   '<div class="wph-f">'+w.f+'</div>';
  html+='<div class="phase-banner">';
  W.forEach((ww,i)=>{
@@ -1961,7 +1964,8 @@ function render(){
   const _pct=w.k>0?Math.min(100,_act/w.k*100):0;
   html+='<div class="wkh">'+
    '<div class="wkh-eye">'+fmt(ws)+' – '+fmt(we)+'<span class="wkh-tag" style="color:'+phc+'">'+w.p+'</span></div>'+
-   (w.k===0?'<div class="wkh-num">'+(_act>0?_act.toFixed(1)+' km':w.p==='Off'?'สัปดาห์พัก':'ไม่มีวิ่ง')+'</div>':
+   (w.k===0?'<div class="wkh-num">'+(_act>0?_act.toFixed(1)+' km':w.p==='Off'?'สัปดาห์พัก':'ไม่มีวิ่ง')+'</div>'+
+    (isOffWeek(selected)&&selected===cw&&daysToSeason()>0?'<div class="wkh-meta">อีก <b>'+daysToSeason()+' วัน</b> ถึงวันเริ่มซ้อม</div>':''):
    '<div class="wkh-num">'+(_act>0?_act.toFixed(1):'0')+'<span class="wkh-plan">/ '+w.k+' km</span>'+
     '<span class="wkh-pct">'+Math.round(_pct)+'%</span></div>'+
    '<div class="wkh-bar"><i style="width:'+_pct.toFixed(1)+'%"></i></div>'+
@@ -1969,8 +1973,10 @@ function render(){
     '<span class="wkh-dot">·</span>load <b>'+w.ls+'</b>/90 '+lt+
     (qd?'<span class="wkh-q">'+qd+' quality</span>':'')+'</div>')+
    '</div>';}
+ const _rows=isOffWeek(selected)?w.d.filter(day=>offRowShown(selected,day)):w.d;
+ if(_rows.length){
  html+='<div class="wk-list">';
- w.d.forEach(day=>{
+ _rows.forEach(day=>{
   const st=SESS[day.t]||SESS.rest;
   const dt=dateOf(selected,day.d);
   const tdy=td===day.d;
@@ -1978,7 +1984,7 @@ function render(){
   const isR=day.t==='rest';
   const showDone=dn2&&!isR;        // rest day ที่มี activity (แบด) ไม่นับเป็น DONE
   const lg=getLog(selected,day.d);
-  html+='<div class="wk-row'+(isR?' rest':'')+(showDone?' done':'')+(tdy?' today':'')+'">';
+  html+='<div class="wk-row'+(isR?' rest':'')+(showDone?' done':'')+(tdy?' today':'')+'" data-di="'+day.d+'">';
   html+='<div class="wk-dt"><div class="wk-dow">'+DAYS[day.d]+'</div><div class="wk-day">'+dt.getDate()+'</div></div>';
   html+='<div class="wk-bar" style="background:'+st.c+'"></div>';
   html+='<div class="wk-main"><div class="wk-ti">'+escH(day.ti)+
@@ -2001,11 +2007,12 @@ function render(){
   }else if(showDone)html+='<div class="wk-res">✓ เสร็จ</div>';
   html+='</div>';
   const plan=[];if(day.k)plan.push(day.k+' km');if(day.m)plan.push(fmtDur(day.m));
-  html+='<div class="wk-plan">'+(isR?'พัก':(plan.join('<br>')||'—'))+'</div>';
+  html+='<div class="wk-plan">'+(isR?(isOffWeek(selected)?'':'พัก'):(plan.join('<br>')||'—'))+'</div>';
   html+='</div>';
  });
- html+='<div class="type-legend">'+['easy','quality','long','cross','rest'].map(t=>{const s=SESS[t];return '<span class="tl-chip" style="color:'+s.tc+';background:'+s.bg+'">'+s.l+'</span>'}).join('')+'</div>';
+ if(!isOffWeek(selected))html+='<div class="type-legend">'+['easy','quality','long','cross','rest'].map(t=>{const s=SESS[t];return '<span class="tl-chip" style="color:'+s.tc+';background:'+s.bg+'">'+s.l+'</span>'}).join('')+'</div>';
  html+='</div>';
+ }
  html+=paceHRRef(selected);
 
  {
@@ -2027,12 +2034,13 @@ function render(){
   const _mPct=_mPlan?Math.min(100,_mAct/_mPlan*100):0;
   const _mCol=_mPct>=100?'#52c896':_mPct>=70?'#2faa72':_mPct>=40?'#f5a623':'#e63012';
   const _mRem=_mPlan-_mAct;
+  const _mRest=isOff()&&mo>=new Date(today.getFullYear(),today.getMonth(),1);
   html+='<div class="section-l">🗓 ภาพรวมทั้งเดือน</div>';
   html+='<div class="mg-top"><span class="mg-mo">'+MOS[mo.getMonth()]+' '+mo.getFullYear()+'</span>'+
    (_mPlan?'<span class="mg-km"><b>'+_mAct.toFixed(1)+'</b> / '+_mPlan+' km</span>':'')+
    '<div class="mg-nav"><button onclick="moveMonth(-1)"'+(canPrev?'':' disabled')+' aria-label="เดือนก่อน">‹</button>'+
    '<button onclick="moveMonth(1)"'+(canNext?'':' disabled')+' aria-label="เดือนถัดไป">›</button></div></div>';
-  if(_mPlan)html+='<div class="mg-prog"><div class="mg-prog-bar"><i style="width:'+_mPct.toFixed(1)+'%;background:'+_mCol+'"></i></div>'+
+  if(_mPlan&&!_mRest)html+='<div class="mg-prog"><div class="mg-prog-bar"><i style="width:'+_mPct.toFixed(1)+'%;background:'+_mCol+'"></i></div>'+
    '<span class="mg-prog-t" style="color:'+_mCol+'">'+Math.round(_mPct)+'% · '+(_mAct>=_mPlan?'เกินเป้า ✓':'เหลือ '+(_mRem<1?_mRem.toFixed(1):Math.round(_mRem))+' km')+'</span></div>';
   html+='<div class="mgrid">'+['จ','อ','พ','พฤ','ศ','ส','อา'].map(d=>'<div class="mg-dow">'+d+'</div>').join('');
   for(let i=0;i<lead;i++)html+='<div></div>';
@@ -2066,11 +2074,13 @@ function render(){
  }
 
  const doneRuns=w.d.filter(day=>{const l=getLog(selected,day.d);return l&&l.km>0});
- html+='<div class="section-l">สรุปการซ้อมสัปดาห์นี้</div>';
+ const _showSum=!isOffWeek(selected)||doneRuns.length>0;
+ if(_showSum)html+='<div class="section-l">สรุปการซ้อมสัปดาห์นี้</div>';
 
  const actual=w.d.map(day=>{const l=getLog(selected,day.d);return l&&l.km>0?l.km:0});
  const planned=w.d.map(day=>day.k||0);
  const maxD=Math.max(1,...actual,...planned);
+ if(_showSum){
  html+='<div class="dist-chart">';
  w.d.forEach((day,i)=>{
   const st=SESS[day.t]||SESS.rest;const av=actual[i];const pv=planned[i];
@@ -2099,6 +2109,7 @@ function render(){
  });
  html+='</div>';
  html+='<div class="chart-legend"><span><i class="lg-ghost"></i>แผน</span><span><i class="lg-actual"></i>วิ่งจริง</span><span style="color:var(--faint)">· hover ดูรายละเอียด</span></div>';
+ }
 
  if(doneRuns.length){
   const _older=doneRuns.slice(0,-3),_latest=doneRuns.slice(-3);
