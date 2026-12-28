@@ -985,6 +985,10 @@ const WEIGHTS_ROUTINE=[
  {l:'Glute med · accessory',items:[['Calf raise','3 × 12'],['Monster walk (band)','2–3 × 15 /ทิศ'],['Clamshell (band)','2 × 15 /ข้าง']]},
  {l:'Core · plyo (last)',items:[['Side plank','3 × 30–40 วิ /ข้าง'],['Dead bug','3 × 10'],['Pogo hops','3 × 20 วิ']]},
 ];
+const FOOT_ROUTINE=[
+ {l:'น่อง · ทีละขา',items:[['Calf raise เข่าตรง','2 × 12 /ขา'],['Calf raise เข่างอ (soleus)','2 × 12 /ขา']]},
+ {l:'เท้า · ข้อเท้า',items:[['Short foot (เกร็งอุ้งเท้า)','2 × 10 /ข้าง'],['ยืนขาเดียว','2 × 30 วิ /ข้าง']]},
+];
 const UPPER_ROUTINE=[
  {l:'Pull · หลังกว้าง (V-taper)',items:[['Pull-up / Lat pulldown','3 × 8–10'],['Seated cable row','3 × 10'],['Face pull','3 × 15']]},
  {l:'Shoulder · ไหล่สวย + capped',items:[['Overhead press','3 × 8'],['Lateral raise','3 × 12–15'],['Rear-delt fly','3 × 12']]},
@@ -1354,7 +1358,7 @@ const W=[
 {w:40,p:'Base',f:'🔁 กลับมาซ้อม — easy ล้วน · ไม่ดูเพซ ดูแค่ HR',k:16,ls:15,d:[
  {d:0,t:'easy',k:4,m:28,ti:'Easy 25–30 นาที',de:'วันแรกกลับมา · HR ช่วงล่างของ E · ไม่ดูเพซ',al:'เดินสลับวิ่ง 30 นาที',ca:'easy'},
  {d:1,t:'cross',k:0,m:40,ti:'Weights เบา (~50%)',de:'กลับมาเวท · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:5,m:32,ti:'Easy 30 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:5,m:32,ti:'Easy 30 นาที',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'rest',k:0,m:0,ti:'พัก',de:'สัปดาห์แรกวิ่งแค่ 3 วัน',ca:'rest'},
  {d:5,t:'easy',k:7,m:45,ti:'Easy 45 นาที',de:'ยังไม่ใช่ long run · HR ใน E (144–167)',ca:'easy'},
@@ -1363,7 +1367,7 @@ const W=[
 {w:41,p:'Base',f:'easy ล้วน · กลับมาวิ่ง 4 วัน',k:24,ls:22,d:[
  {d:0,t:'easy',k:5,m:32,ti:'Easy 30 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:45,ti:'Weights + core (~70%)',de:'ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:4,m:28,ti:'Easy 25–30 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:9,m:58,ti:'Long easy 9 km',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1372,7 +1376,7 @@ const W=[
 {w:42,p:'Base',f:'เริ่ม strides · cadence 174–176',k:28,ls:30,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 + 4 Strides',de:'strides 20 วิ · metronome 176',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:6,m:40,ti:'Easy 40 + 4 Strides',de:'strides 20 วิ · metronome 176',ca:'easy'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 + 4 Strides',de:'strides 20 วิ · metronome 176 · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:11,m:70,ti:'Long easy 11 km',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1381,7 +1385,7 @@ const W=[
 {w:43,p:'Base',f:'⚙️ เทสต์ 3 km พ. → ตั้ง VDOT + pace zone ใหม่ใน running.md ก่อนสัปดาห์ถัดไป',k:30,ls:32,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 + 4 Strides',de:'strides 20 วิ · metronome 176',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:7,m:45,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' + 4 strides → 3 km เต็มที่แบบคุมเพซเท่ากันทุก กม. → CD 10\' · วิ่งนอกบ้าน ทางเรียบ (ลู่อ่านเพซเพี้ยน) · ขาตึง/นอนน้อย = เลื่อนไป ศ.',al:'เลื่อนไป ศ.',ca:'quality'},
+ {d:2,t:'quality',k:7,m:45,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' + 4 strides → 3 km เต็มที่แบบคุมเพซเท่ากันทุก กม. → CD 10\' · วิ่งนอกบ้าน ทางเรียบ (ลู่อ่านเพซเพี้ยน) · ขาตึง/นอนน้อย = เลื่อนไป ศ. · ได้ VDOT ต่ำกว่า 39 = ใช้ตารางเพซฉบับปรับปี 2019 (เครื่องคำนวณ vdoto2.com) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'เลื่อนไป ศ.',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:12,m:76,ti:'Long easy 12 km',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1390,7 +1394,7 @@ const W=[
 {w:44,p:'Base',f:'☀️ เข้าหน้าร้อน · สร้าง volume + R สั้นๆ (เร็วแต่ไม่สะสมล้า) · เพซตาม VDOT จากเทสต์ 24 ก.พ.',k:33,ls:42,d:[
  {d:0,t:'quality',k:8,m:50,ti:'Q1: R 8×200m',de:'WU 15\' → 8×200m @ R jog 200m → CD 10\'',al:'6×200m',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:13,m:81,ti:'Long Run 13 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1399,7 +1403,7 @@ const W=[
 {w:45,p:'Base',f:'R เพิ่ม · long 15',k:37,ls:47,d:[
  {d:0,t:'quality',k:9,m:55,ti:'Q1: R 10×200m',de:'WU 15\' → 10×200m @ R jog 200m → CD 10\'',al:'8×200m',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:15,m:93,ti:'Long Run 15 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1408,7 +1412,7 @@ const W=[
 {w:46,p:'Base',f:'R 400 · long 17',k:40,ls:54,d:[
  {d:0,t:'quality',k:9,m:55,ti:'Q1: R 6×400m',de:'WU 15\' → 6×400m @ R jog 400m → CD 10\'',al:'5×400m',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:17,m:105,ti:'Long Run 17 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1417,7 +1421,7 @@ const W=[
 {w:47,p:'Recovery',f:'Deload — ก่อนเข้า Threshold',k:30,ls:35,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:13,m:82,ti:'Long Run 13 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1426,7 +1430,7 @@ const W=[
 {w:48,p:'Threshold',f:'เริ่ม T progression ของ block 10K',k:42,ls:60,d:[
  {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',al:'3×1.5km',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:8,m:50,ti:'Q2: R 8×200m',de:'WU 15\' → 8×200m @ R jog 200m → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: R 8×200m',de:'WU 15\' → 8×200m @ R jog 200m → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1435,7 +1439,7 @@ const W=[
 {w:49,p:'Threshold',f:'T ยาวขึ้น · long 20 (บทเรียน 2026: long ห้ามหาย)',k:45,ls:63,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',al:'2×2km',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1444,7 +1448,7 @@ const W=[
 {w:50,p:'Threshold',f:'💦 สงกรานต์ — ยืดหยุ่น · quality ครั้งเดียวพอ',k:38,ls:48,d:[
  {d:0,t:'quality',k:9,m:55,ti:'Q1: T 20 นาทีต่อเนื่อง',de:'WU 15\' → 20\' @ T → CD 10\'',al:'15\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:7,m:45,ti:'Easy 45 นาที',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:16,m:99,ti:'Long Run 16 km',de:'E · ติดเที่ยว = ย้ายไปวันไหนก็ได้ในสัปดาห์ · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1453,7 +1457,7 @@ const W=[
 {w:51,p:'Threshold',f:'T 5×1.5 + R 400',k:47,ls:65,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',al:'4×1.5km',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:9,m:55,ti:'Q2: R 6×400m',de:'WU 15\' → 6×400m @ R jog 400m → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: R 6×400m',de:'WU 15\' → 6×400m @ R jog 400m → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1462,7 +1466,7 @@ const W=[
 {w:52,p:'Threshold',f:'T 2×3km · long 21',k:46,ls:66,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',al:'2×2km',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:21,m:130,ti:'Long Run 21 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1471,7 +1475,7 @@ const W=[
 {w:53,p:'Recovery',f:'Deload — ก่อน 10K-Peak · ⚙️ เทสต์ 3 km เช็ก VDOT',k:32,ls:40,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:7,m:45,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' + 4 strides → 3 km เต็มที่ → CD 10\' · เช้ามืด ทางเรียบ · ร้อนแล้ว ต้องปรับผลตามตาราง heat ก่อนตั้งเพซ',ca:'quality'},
+ {d:2,t:'quality',k:7,m:45,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' + 4 strides → 3 km เต็มที่ → CD 10\' · เช้ามืด ทางเรียบ · ร้อนแล้ว ต้องปรับผลตามตาราง heat ก่อนตั้งเพซ · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:14,m:88,ti:'Long Run 14 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1480,7 +1484,7 @@ const W=[
 {w:54,p:'10K-Peak',f:'เริ่ม I-pace 1000m',k:45,ls:68,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:10,m:60,ti:'Q2: I 4×1000m',de:'WU 15\' → 4×1000m @ I rest 3\' → CD 10\'',al:'3×1000m',ca:'quality'},
+ {d:2,t:'quality',k:10,m:60,ti:'Q2: I 4×1000m',de:'WU 15\' → 4×1000m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'3×1000m',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1489,7 +1493,7 @@ const W=[
 {w:55,p:'10K-Peak',f:'I 5×1000 · long 20',k:47,ls:72,d:[
  {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',al:'4×1000m',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'4×1000m',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1498,7 +1502,7 @@ const W=[
 {w:56,p:'10K-Peak',f:'I 1200 · long 22',k:50,ls:75,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\'',al:'3×1200m',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'3×1200m',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1507,7 +1511,7 @@ const W=[
 {w:57,p:'Recovery',f:'Deload',k:36,ls:45,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:9,m:55,ti:'Q2: I 3×1000m',de:'WU 15\' → 3×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:9,m:55,ti:'Q2: I 3×1000m',de:'WU 15\' → 3×1000m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:16,m:101,ti:'Long Run 16 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1516,7 +1520,7 @@ const W=[
 {w:58,p:'10K-Peak',f:'⭐ long 24 km — ตัวที่ปี 2025 มีแต่ปี 2026 ขาด',k:50,ls:76,d:[
  {d:0,t:'quality',k:9,m:55,ti:'Q1: T 20 นาทีต่อเนื่อง',de:'WU 15\' → 20\' @ T → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 6×800m + R 4×200m',de:'WU 15\' → 6×800m @ I jog 2\' → 4×200m @ R → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 6×800m + R 4×200m',de:'WU 15\' → 6×800m @ I jog 2\' → 4×200m @ R → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1525,7 +1529,7 @@ const W=[
 {w:59,p:'10K-Peak',f:'สัปดาห์เต็มสุดท้ายก่อนทริป',k:46,ls:65,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1552,7 +1556,7 @@ const W=[
 {w:62,p:'10K-Peak',f:'🔁 กลับจากทริป — jet lag + ร้อน · 3 วันแรก easy ก่อน',k:35,ls:45,d:[
  {d:0,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'jet lag · HR ช่วงล่างของ E',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:8,m:50,ti:'Q2: T 3×5 นาที',de:'WU 15\' → 3×5\' @ T jog 2\' → CD 10\'',al:'Easy 45',ca:'quality'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: T 3×5 นาที',de:'WU 15\' → 3×5\' @ T jog 2\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'Easy 45',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:16,m:99,ti:'Long Run 16 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1561,7 +1565,7 @@ const W=[
 {w:63,p:'10K-Peak',f:'กลับเข้า I + T เต็ม',k:47,ls:70,d:[
  {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',al:'4×1000m',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',al:'4×1000m',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1570,7 +1574,7 @@ const W=[
 {w:64,p:'10K-Peak',f:'⭐ peak — I 1200 · long 22',k:50,ls:74,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: I 4×1200m',de:'WU 15\' → 4×1200m @ I rest 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1579,7 +1583,7 @@ const W=[
 {w:65,p:'10K-Peak',f:'peak — I + R mixed',k:45,ls:70,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:10,m:62,ti:'Q2: I 3×1200m + R 4×200m',de:'WU 15\' → 3×1200m @ I rest 3\' → 4×200m @ R → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:10,m:62,ti:'Q2: I 3×1200m + R 4×200m',de:'WU 15\' → 3×1200m @ I rest 3\' → 4×200m @ R → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1588,7 +1592,7 @@ const W=[
 {w:66,p:'10K-Peak',f:'คมเพซ · ลด volume เริ่ม taper',k:36,ls:55,d:[
  {d:0,t:'quality',k:9,m:55,ti:'Q1: T 3×1.5km + R 4×200m',de:'WU 15\' → 3×1.5km @ T rest 90" → 4×200m @ R → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:8,m:50,ti:'Q2: I 4×800m',de:'WU 15\' → 4×800m @ I rest 2\'30" → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:8,m:50,ti:'Q2: I 4×800m',de:'WU 15\' → 4×800m @ I rest 2\'30" → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:14,m:87,ti:'Long Run 14 km',de:'E + 4 Strides ท้าย · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1603,7 +1607,7 @@ const W=[
  {d:5,t:'easy',k:3,m:20,ti:'Shakeout 3km + 4 Strides',de:'เตรียม bib/รองเท้า',ca:'race'},
  {d:6,t:'race',k:10,m:50,ti:'🏁 ASICS 10K 2027 · PB < 47:44',de:'ตั้งเพซจริงจาก VDOT จากเทสต์ล่าสุด + ตาราง heat คืนก่อนแข่ง · 47:44 ในอากาศแบบ ส.ค. 2026 ต้องฟิตระดับ VDOT ~45 → ถ้าร้อนจัด เป้าจริงคือวิ่งให้ดีที่สุดตามสภาพ · cadence 174–176 · วันที่ยังเป็นค่าประมาณ',ca:'race'},
 ]},
-{w:68,p:'Recovery',f:'🩹 ฟื้นหลัง 10K · ⚙️ recalc VDOT → pace zone ของ block ATM 21K',k:26,ls:20,d:[
+{w:68,p:'Recovery',f:'🩹 ฟื้นหลัง 10K · ⚙️ recalc VDOT → เพซซ้อม + เพซฮาล์ฟตั้งต้น (HMP) จากผล ASICS',k:26,ls:20,d:[
  {d:0,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
  {d:1,t:'easy',k:5,m:30,ti:'Easy 30 นาที',de:'HR ช่วงล่างของ E',ca:'easy'},
  {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'',ca:'easy'},
@@ -1615,25 +1619,25 @@ const W=[
 {w:69,p:'HM-Build',f:'🎯 เริ่ม block A-race ATM 21K · เพซตาม VDOT ล่าสุด (recalc หลัง race ก่อนหน้า)',k:42,ls:55,d:[
  {d:0,t:'quality',k:10,m:62,ti:'Q1: T 4×1.5km',de:'WU 15\' → 4×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
-{w:70,p:'HM-Build',f:'HMP กลับมา',k:48,ls:62,d:[
+{w:70,p:'HM-Build',f:'HMP กลับมา · ใช้เพซตั้งต้นจากผล ASICS',k:48,ls:62,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
-{w:71,p:'HM-Build',f:'T 5×1.5 + I · long มี HMP ท้าย',k:50,ls:68,d:[
+{w:71,p:'HM-Build',f:'T 5×1.5 · พุธเบา เก็บขาไว้ให้ long ที่มี HMP',k:47,ls:63,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:21,m:130,ti:'Long Run 21 km',de:'16 km E → 5 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1642,7 +1646,7 @@ const W=[
 {w:72,p:'Recovery',f:'Deload',k:32,ls:42,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
+ {d:2,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:15,m:94,ti:'Long Run 15 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
@@ -1651,52 +1655,52 @@ const W=[
 {w:73,p:'HM-Build',f:'T ยาว 2.5km · HMP 3×3',k:52,ls:72,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 3×2.5km',de:'WU 15\' → 3×2.5km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:12,m:70,ti:'Q2: HMP 3×3km',de:'WU 15\' → 3×3km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:12,m:70,ti:'Q2: HMP 3×3km',de:'WU 15\' → 3×3km @ HMP jog 2\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
-{w:74,p:'HM-Build',f:'long 23 มี HMP 8 km',k:50,ls:75,d:[
+{w:74,p:'HM-Build',f:'⭐ long 23 มี HMP 8 km · พุธเบา เก็บขาไว้',k:48,ls:70,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 2×3km',de:'WU 15\' → 2×3km @ T rest 3\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:10,m:62,ti:'Q2: I 6×800m',de:'WU 15\' → 6×800m @ I jog 2\' → CD 10\'',ca:'quality'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
- {d:5,t:'long',k:23,m:143,ti:'Long Run 23 km',de:'15 km E → 8 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:5,t:'long',k:23,m:143,ti:'Long Run 23 km',de:'15 km E → 8 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling · ⚙️ เช็คเพซฮาล์ฟรอบ 1: ยืนเพซได้จนจบ = ใช้ต่อ · หัวใจค้างเกิน 188 + เพซร่วง = ผ่อน 5–10 วิ/กม.',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
 {w:75,p:'HM-Peak',f:'HMP 2×5km',k:51,ls:74,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 4×2km',de:'WU 15\' → 4×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 2×5km',de:'WU 15\' → 2×5km @ HMP jog 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 2×5km',de:'WU 15\' → 2×5km @ HMP jog 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E + 4 Strides ท้าย · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
-{w:76,p:'Recovery',f:'Deload · ⚙️ เทสต์ 3 km → ตั้งเพซ ATM',k:33,ls:45,d:[
+{w:76,p:'Recovery',f:'Deload · ⚙️ เทสต์ 3 km → ปรับเพซ T (ไม่ใช้ตั้งเพซแข่ง)',k:33,ls:45,d:[
  {d:0,t:'easy',k:6,m:40,ti:'Easy 40 นาที + 6 Strides',de:'HR ใน E (144–167)',ca:'easy'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:6,m:40,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' → 3 km เต็มแรง → CD 10\' · เอาเวลามา recalc VDOT → ได้เพซซ้อมที่เหลือ + เพซแข่ง ATM',ca:'quality'},
+ {d:2,t:'quality',k:6,m:40,ti:'⚙️ เทสต์ 3 km',de:'WU 15\' → 3 km เต็มแรง → CD 10\' · เอาเวลามา recalc VDOT → ใช้กับเพซ T ที่เหลือเท่านั้น · เพซแข่ง ATM ดูจาก long 23 ต.ค. · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:5,m:35,ti:'Easy 35 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:16,m:101,ti:'Long Run 16 km (easy)',de:'HR ใน E · ไม่มีเพซเป้า',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
-{w:77,p:'HM-Peak',f:'⭐ long 24 มี HMP 10 km',k:54,ls:80,d:[
+{w:77,p:'HM-Peak',f:'⭐ long 24 มี HMP 10 km · พุธเบา เก็บขาไว้',k:51,ls:75,d:[
  {d:0,t:'quality',k:13,m:75,ti:'Q1: T 3×3km',de:'WU 15\' → 3×3km @ T rest 3\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: I 5×1000m',de:'WU 15\' → 5×1000m @ I rest 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'easy',k:8,m:50,ti:'Easy 50 นาที + 6 Strides',de:'HR ใน E (144–167) · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'easy'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
- {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'14 km E → 10 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
+ {d:5,t:'long',k:24,m:149,ti:'Long Run 24 km',de:'14 km E → 10 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling · ⚙️ เช็คเพซฮาล์ฟรอบ 2 = เพซแข่ง ATM: ยืนเพซได้จนจบ = ใช้ต่อ · หัวใจค้างเกิน 188 + เพซร่วง = ผ่อน 5–10 วิ/กม.',ca:'long'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'',ca:'rest'},
 ]},
 {w:78,p:'HM-Peak',f:'T 2×15 นาที · HMP 3×4km',k:53,ls:78,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 2×15 นาที',de:'WU 15\' → 2×15\' @ T rest 3\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 3×4km',de:'WU 15\' → 3×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 3×4km',de:'WU 15\' → 3×4km @ HMP jog 2\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:22,m:136,ti:'Long Run 22 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1705,7 +1709,7 @@ const W=[
 {w:79,p:'HM-Peak',f:'⭐ HMP 2×5km · long 20',k:51,ls:74,d:[
  {d:0,t:'quality',k:12,m:72,ti:'Q1: T 5×1.5km',de:'WU 15\' → 5×1.5km @ T rest 90" → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 2×5km',de:'WU 15\' → 2×5km @ HMP jog 3\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:13,m:75,ti:'Q2: HMP 2×5km',de:'WU 15\' → 2×5km @ HMP jog 3\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:20,m:124,ti:'Long Run 20 km',de:'E · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1714,7 +1718,7 @@ const W=[
 {w:80,p:'HM-Peak',f:'peak สุดท้ายก่อน ATM · long 18',k:46,ls:65,d:[
  {d:0,t:'quality',k:11,m:65,ti:'Q1: T 3×2km',de:'WU 15\' → 3×2km @ T rest 2\' → CD 10\'',ca:'quality'},
  {d:1,t:'cross',k:0,m:50,ti:'Weights + core',de:'วันเบา · มีนัดเพื่อนได้ · ห้ามข้าม ตัวกัน ITB',ca:'rest'},
- {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\'',ca:'quality'},
+ {d:2,t:'quality',k:11,m:65,ti:'Q2: HMP 2×4km',de:'WU 15\' → 2×4km @ HMP jog 2\' → CD 10\' · 🦶 น่อง+เท้า 10 นาทีหลังวิ่ง',ca:'quality'},
  {d:3,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้',ca:'rest'},
  {d:4,t:'easy',k:6,m:40,ti:'Easy 40 นาที',de:'HR ใน E (144–167)',ca:'easy'},
  {d:5,t:'long',k:18,m:112,ti:'Long Run 18 km',de:'13 km E → 5 km @ HMP · ส. ตี 5 · 🍯 เจล/คาร์บตาม running-fueling',ca:'long'},
@@ -1735,7 +1739,7 @@ const W=[
  {d:2,t:'rest',k:0,m:0,ti:'พัก',de:'พักเต็มวัน · ยืด/foam roll ได้ · สัปดาห์นี้ไม่มีเวท',ca:'rest'},
  {d:3,t:'easy',k:4,m:25,ti:'Easy 25 + 4 Strides',de:'คาร์บสูงขึ้นตั้งแต่วันนี้',ca:'race'},
  {d:4,t:'easy',k:3,m:20,ti:'Shakeout 3km + 4 Strides',de:'คาร์บสูง · รับ bib · เตรียมเจล/รองเท้า · เข้านอนเร็ว (ปี 2026 ปล่อยตัวตี 4)',ca:'race'},
- {d:5,t:'race',k:21,m:110,ti:'🏁 ATM 21K · เป้า sub-1:50',de:'sub-1:50 = 5:12/km · ด่านแรก = ทำลาย PB 1:55:05 · ตั้งเพซจริงจากเทสต์ 13 ต.ค. + ตาราง heat คืนก่อนแข่ง · 🍯 เจล -15′ + กม.7 + กม.14 · วันที่ยังเป็นค่าประมาณ (ปี 2026 ระยะ 21K วิ่งวันเสาร์)',ca:'race'},
+ {d:5,t:'race',k:21,m:110,ti:'🏁 ATM 21K · เป้า sub-1:50',de:'sub-1:50 = 5:12/km · ด่านแรก = ทำลาย PB 1:55:05 · ตั้งเพซจริงจาก long 24 km (23 ต.ค.) + ตาราง heat คืนก่อนแข่ง · 🍯 เจล -15′ + กม.7 + กม.14 · วันที่ยังเป็นค่าประมาณ (ปี 2026 ระยะ 21K วิ่งวันเสาร์)',ca:'race'},
  {d:6,t:'rest',k:0,m:0,ti:'พักสนิท',de:'วันหลังแข่ง',ca:'rest'},
 ]},
 {w:83,p:'Recovery',f:'🩹 ฟื้นหลัง ATM 21K · ค่อยตัดสินใจว่าจะลง Bangsaen21 ไหม',k:26,ls:30,d:[
@@ -2625,13 +2629,17 @@ function render(){
  if(hasWeights){
   const wDay=w.d.find(day=>day.t==='cross'&&/weight/i.test(day.ti));
   const isLight=/light|เบา|-\d+%/i.test(wDay.ti+' '+(wDay.de||''));
-  const wMode=window.__wMode||'run';
-  const routine=wMode==='upper'?UPPER_ROUTINE:WEIGHTS_ROUTINE;
+  const _fDay=w.d.find(x=>/🦶/.test(x.de||''));
+  const _fToday=!!_fDay&&_fDay.d===td;
+  let wMode=window.__wMode||(_fToday?'foot':'run');
+  if(wMode==='foot'&&!_fDay)wMode='run';
+  const routine=wMode==='foot'?FOOT_ROUTINE:wMode==='upper'?UPPER_ROUTINE:WEIGHTS_ROUTINE;
   const _wToday=td>=0&&(()=>{const dd=w.d.find(x=>x.d===td);return !!dd&&dd.t==='cross'&&/weight/i.test(dd.ti)})();
   let _wH='';
   _wH+='<div class="hr-tabs">'+
    '<button class="hr-tab'+(wMode==='run'?' active':'')+'" onclick="setWMode(\'run\')">🏃 วิ่ง (lower)</button>'+
    '<button class="hr-tab'+(wMode==='upper'?' active':'')+'" onclick="setWMode(\'upper\')">🏸 Upper</button>'+
+   (_fDay?'<button class="hr-tab'+(wMode==='foot'?' active':'')+'" onclick="setWMode(\'foot\')">🦶 เท้า</button>':'')+
    '</div>';
   _wH+='<div class="weights-card">';
   routine.forEach(grp=>{
@@ -2639,9 +2647,9 @@ function render(){
    grp.items.forEach(it=>{_wH+='<div class="weights-row"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>'});
    _wH+='</div>';
   });
-  _wH+='<div class="weights-note">'+(wMode==='upper'?'🏸 Upper: ตบแรงขึ้น (lat + rotation + rotator cuff) · หลัง/ไหล่ V-taper · ไม่เน้นแขน (เลี่ยงก้ามปู) · แทรกวันที่ไม่ชน quality/long':(isLight?'🟡 Deload week — ลด volume 30% (set น้อยลง หรือ weight เบาลง)':'RPE 7 · compound หนักก่อน → accessory + glute med → plyo ปิดท้าย'))+'</div>';
+  _wH+='<div class="weights-note">'+(wMode==='foot'?'🦶 พุธหลังวิ่ง 10 นาที · ช้าๆ ไม่ต้องถือน้ำหนัก · ฝ่าเท้าหรือข้อเท้าเจ็บ = หยุดท่าพวกนี้ แล้วไปหาหมอหรือนักกายภาพก่อน':wMode==='upper'?'🏸 Upper: ตบแรงขึ้น (lat + rotation + rotator cuff) · หลัง/ไหล่ V-taper · ไม่เน้นแขน (เลี่ยงก้ามปู) · แทรกวันที่ไม่ชน quality/long':(isLight?'🟡 Deload week — ลด volume 30% (set น้อยลง หรือ weight เบาลง)':'RPE 7 · compound หนักก่อน → accessory + glute med → plyo ปิดท้าย'))+'</div>';
   _wH+='</div>';
-  html+=secHead('weights','ท่าเวทประจำสัปดาห์',false,_wToday?'วันนี้วันเวท':'')+secWrap('weights',false,_wH);
+  html+=secHead('weights','ท่าเวทประจำสัปดาห์',false,_wToday?'วันนี้วันเวท':_fToday?'วันนี้น่อง+เท้า':'')+secWrap('weights',false,_wH);
  }
 
  {
