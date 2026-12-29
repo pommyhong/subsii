@@ -194,6 +194,8 @@ body{background:var(--bg);font-family:'Google Sans',-apple-system,BlinkMacSystem
 .nutri-ok{font-size:var(--t5);color:var(--done);font-weight:400;margin-top:8px}
 .recovery-block{background:var(--sunk);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .recovery-title{font-size:var(--t4);font-weight:700;margin-bottom:10px;color:var(--ink)}
+.eat-rarely{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:var(--t4);line-height:1.5}
+.eat-rarely b{display:block;color:var(--ink)}.eat-rarely span{color:var(--muted)}
 .recovery-row{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t5)}
 .recovery-row:last-child{border-bottom:none}
 .recovery-row b{display:inline-block;color:var(--ink)}
@@ -864,25 +866,26 @@ const hrZoneOf=v=>{for(const z of HRZ){if(v>=z.lo&&v<=z.hi)return z.k}
  for(let i=0;i<HRZ.length-1;i++){if(v>HRZ[i].hi&&v<HRZ[i+1].lo)return HRZ[i].k+'–'+HRZ[i+1].k}
  return'—'};
 const NUTRI={
- easy:{label:'วิ่งเบา',target:'325–390g',color:'#2f9e6a',sum:'~305g · 2,210 cal · 96g prot',ok:'⚠️ ขาด ~20g จาก target ใหม่ (65 kg)',note:'➕ เติม: กล้วย 1 ลูก หรือ ข้าวเพิ่ม 1 ทัพพี (~25-30g)',rows:[
-  ['เช้า','ข้าวต้มหมู + กล้วย 1','70g','450','16g'],
-  ['กลางวัน','ข้าวกะเพราไก่ 2 ทัพพี + ไข่ดาว','75g','680','38g'],
-  ['บ่าย','ขนมปัง+แยม + นม 1 กล่อง','40g','270','12g'],
+ easy:{label:'วิ่งเบา',target:'325–390g',color:'#2f9e6a',sum:'~305g · 2,040 cal · 96g prot',ok:'⚠️ ขาด ~20g จาก target ใหม่ (65 kg)',note:'➕ เติม: กล้วย 1 ลูก หรือ ข้าวเพิ่ม 1 ทัพพี (~25-30g) + อะโวคาโดครึ่งลูก (~160 cal)',rows:[
+  ['เช้า','ข้าวต้มปลาหรือไก่ + กล้วย 1','70g','390','16g'],
+  ['กลางวัน','ข้าว 2 ทัพพี + กะเพราไก่น้ำมันน้อย + ไข่ต้ม','75g','600','38g'],
+  ['บ่าย','ขนมปัง+แยม + นมไขมันต่ำ 1 กล่อง','40g','240','12g'],
   ['เย็น','ข้าว 2 ทัพพี + ผัดกุ้ง','80g','650','28g'],
   ['ผลไม้','ส้ม 2 + กล้วย 1','40g','160','2g']]},
- long:{label:'วิ่งยาว',target:'520–610g',color:'#3a86c8',sum:'~495g · 3,050 cal · 112g prot',ok:'⚠️ ขาด ~25g จาก target ใหม่ (65 kg)',note:'⚠️ โหลดหลัก = เย็นวันศุกร์ ~165g (ข้าว 2 ทัพพี + ผัดไทย + น้ำผลไม้) · ➕ เติม: ข้าว 1 ทัพพี + น้ำผลไม้ 1 แก้ว (~40g)',rows:[
+ long:{label:'วิ่งยาว',target:'520–610g',color:'#3a86c8',sum:'~495g · 2,790 cal · 112g prot',ok:'⚠️ ขาด ~25g จาก target ใหม่ (65 kg)',note:'⚠️ โหลดหลัก = เย็นวันศุกร์ ~165g (ข้าว 2 ทัพพี + ผัดไทย + น้ำผลไม้) · ➕ เติม: ข้าว 1 ทัพพี + น้ำผลไม้ 1 แก้ว (~40g) + อะโวคาโดครึ่งลูก (~160 cal)',rows:[
   ['ก่อนวิ่ง 04:30','ขนมปังปิ้ง + แยม + กล้วย 1','65g','300','8g'],
   ['ระหว่างวิ่ง','gel ×2 (km8, km14)','50g','200','0'],
   ['หลังวิ่ง 30′','→ ดูการ์ด Recovery','45g','290','12g'],
-  ['กลางวัน','ข้าวมันไก่ + น้ำส้มคั้น','100g','770','32g'],
-  ['บ่าย','ขนมปังโฮลวีต+แยม + นม','55g','350','12g'],
-  ['เย็น','ข้าว 2 ทัพพี + ผัดซีอิ๊วไก่+ไข่','95g','700','38g'],
-  ['ก่อนนอน','โยเกิร์ต + กล้วย','40g','240','10g'],
+  ['กลางวัน','ข้าวสวย + ไก่ต้มไม่หนัง + น้ำส้มคั้น','100g','620','32g'],
+  ['บ่าย','ขนมปังโฮลวีต+แยม + นมไขมันต่ำ','55g','310','12g'],
+  ['เย็น','ข้าว 2 ทัพพี + ผัดซีอิ๊วไก่ไม่หนัง+ไข่ น้ำมันน้อย','95g','650','38g'],
+  ['ก่อนนอน','โยเกิร์ตไขมันต่ำ + กล้วย','40g','220','10g'],
   ['ผลไม้/เสริม','น้ำผลไม้ + ผลไม้','45g','200','0']]}};
 const RECOVERY=[
  ['วิ่งเบา','ไม่เร่ง','มื้อปกติพอ ไม่ต้องพิเศษ'],
- ['วันหนัก','คาร์บ 45g · โปรตีน 15g','นมช็อค 1 กล่อง + กล้วย 1'],
- ['วิ่งยาว 17–18 km','คาร์บ 65g · โปรตีน 20g','① นมช็อค + ข้าวไก่ไข่ จานเล็ก · ② เวย์ + ขนมปังแยม + กล้วย']];
+ ['วันหนัก','คาร์บ 45g · โปรตีน 15g','นมช็อคไขมันต่ำ 1 กล่อง + กล้วย 1'],
+ ['วิ่งยาว 17–18 km','คาร์บ 65g · โปรตีน 20g','① นมช็อคไขมันต่ำ + ข้าวไก่ไข่ จานเล็ก · ② เวย์ + ขนมปังแยม + กล้วย']];
+const EAT_RARELY='แกงกะทิ · หมูกรอบ · หนังไก่ · ของทอด · เบเกอรี่ · ชานม';
 const SHEETS={};
 SHEETS.fuel={
  title:'🍚 การ์ดกิน — Race week',
@@ -2625,6 +2628,7 @@ function render(){
  _refH+='<div class="recovery-block"><div class="recovery-title">เพิ่งวิ่งเสร็จ กินอะไร <span class="nutri-tg">ภายใน 30 นาที</span></div>';
  RECOVERY.forEach(r=>{_refH+='<div class="recovery-row"><b>'+r[0]+'</b><span class="rc-goal">'+r[1]+'</span><span class="rc-eat">'+r[2]+'</span></div>'});
  _refH+='</div></div>';
+ _refH+='<div class="eat-rarely"><b>กินนานๆ ที</b><span>'+EAT_RARELY+'</span></div>';
 
  html+=secHead('ref','กินอะไรดี',false,'คาร์บ + เมนู + หลังวิ่ง')+secWrap('ref',false,_refH);
  const hasWeights=w.d.some(day=>day.t==='cross'&&/weight/i.test(day.ti));
